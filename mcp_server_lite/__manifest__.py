@@ -33,6 +33,7 @@ Setup 配置
     'author': 'yingdong',
     'website': 'https://github.com/cmd1234/mcp_server_lite',
     'license': 'OPL-1',
+    'images': ['images/cover.png'],
     'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
