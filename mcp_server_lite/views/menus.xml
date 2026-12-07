@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mcp_server_root"
+              name="MCP Server"
+              web_icon="mcp_server_lite,static/description/icon.png"
+              sequence="75"/>
+
+    <menuitem id="menu_mcp_server_keys"
+              name="API 密钥"
+              parent="menu_mcp_server_root"
+              action="action_mcp_api_key"
+              sequence="10"/>
+</odoo>

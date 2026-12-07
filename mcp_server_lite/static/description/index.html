@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Odoo MCP Server Lite</title>
+</head>
+<body>
+<section style="max-width: 880px; margin: 0 auto; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; color: #333;">
+
+    <h2 style="color: #1a62bc; border-bottom: 2px solid #1a62bc; padding-bottom: 8px;">
+        Connect AI agents to your Odoo — free forever
+    </h2>
+
+    <p style="font-size: 15px; line-height: 1.8;">
+        <b>Odoo MCP Server Lite</b> implements the open <b>Model Context Protocol (MCP)</b>,
+        letting Claude, ChatGPT, Cursor and any MCP-compatible client read and update
+        your Odoo data safely — no extra service, no subscription, free forever.
+    </p>
+
+    <h3 style="color: #1a62bc;">✨ Features</h3>
+    <ul style="font-size: 14px; line-height: 2;">
+        <li>🔌 <b>Streamable HTTP transport</b> — single endpoint <code>POST /mcp</code>, stateless, nothing to deploy</li>
+        <li>🛠️ <b>7 built-in tools</b> — list_models, search_records, get_record, count_records,
+            create_record, update_record, unlink_record</li>
+        <li>🔑 <b>API key authentication</b> — each key binds to an Odoo user; access rights
+            and record rules are fully enforced</li>
+        <li>🔒 <b>Read-only mode</b> — per-key switch for safe, read-only integrations</li>
+        <li>📦 <b>Zero dependency</b> — pure Odoo module (depends on <code>base</code> only)</li>
+    </ul>
+
+    <h3 style="color: #1a62bc;">⚙️ Setup in 2 minutes</h3>
+    <ol style="font-size: 14px; line-height: 2;">
+        <li>Install the module.</li>
+        <li>Open <b>MCP Server → API 密钥</b>, create a key, click 生成密钥 and copy it.</li>
+        <li>Point your MCP client to <code>https://your-odoo.com/mcp</code> with header
+            <code>Authorization: Bearer &lt;your-key&gt;</code> — for example in Claude Desktop or Cursor:</li>
+    </ol>
+    <pre style="background:#f5f7fa; padding:14px; border-radius:6px; font-size:13px;"><code>{
+  "mcpServers": {
+    "odoo": {
+      "url": "https://your-odoo.com/mcp",
+      "headers": { "Authorization": "Bearer &lt;your-api-key&gt;" }
+    }
+  }
+}</code></pre>
+
+    <h3 style="color: #1a62bc;">💬 Example</h3>
+    <p style="font-size: 14px; line-height: 1.8;">
+        “在 Odoo 里有多少个客户？” / “帮我把客户 ACME 的电话改成 +86 …”
+        — your AI assistant answers using live Odoo data, with the bound user's
+        permissions fully applied.
+    </p>
+
+    <h3 style="color: #1a62bc;">ℹ️ FAQ</h3>
+    <p style="font-size: 14px; line-height: 1.9;">
+        <b>Q: Is it really free?</b><br/>
+        A: Yes — the protocol is open, the code is ours, and Lite is free forever.<br/>
+        <b>Q: Which Odoo versions are supported?</b><br/>
+        A: This package targets Odoo 18.0. Other versions available on request.<br/>
+        <b>Q: Can the AI delete my data?</b><br/>
+        A: Only if you use a write-enabled key. Switch on read-only mode per key to
+        block all write tools.
+    </p>
+</section>
+</body>
+</html>
