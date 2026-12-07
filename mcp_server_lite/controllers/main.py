@@ -37,7 +37,7 @@ INVALID_PARAMS, INTERNAL_ERROR = -32602, -32603
 
 def _json_response(payload, status=200):
     return request.make_response(
-        payload,
+        json.dumps(payload, ensure_ascii=False),
         headers=[
             ("Content-Type", "application/json"),
             ("Cache-Control", "no-store"),

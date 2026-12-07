@@ -198,7 +198,8 @@ def _read_fields(Model, records, fields):
 def _tool_list_models(env, search):
     domain = [("transient", "=", False)]
     if search:
-        domain.append("|", ("model", "like", search), ("name", "like", search))
+        # "|" OR 前缀是域列表的一个元素，不能作为 append 的多个参数
+        domain = domain + ["|", ("model", "like", search), ("name", "like", search)]
     data = env["ir.model"].sudo().search_read(
         domain, ["model", "name"], order="model", limit=200
     )
